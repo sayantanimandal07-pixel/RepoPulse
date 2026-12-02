@@ -3,7 +3,6 @@
 
 RepoPulse is a full-stack developer analytics platform designed to help developers explore GitHub profiles, retrieve developer information, and gain insights into their coding journey.
 
-
 The project integrates the GitHub REST API with a backend authentication and developer-data management system.
 
 ---
