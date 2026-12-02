@@ -3,6 +3,7 @@
 
 RepoPulse is a full-stack developer analytics platform designed to help developers explore GitHub profiles, retrieve developer information, and gain insights into their coding journey.
 
+
 The project integrates the GitHub REST API with a backend authentication and developer-data management system.
 
 ---
@@ -20,6 +21,7 @@ The project integrates the GitHub REST API with a backend authentication and dev
 - **JWT Authentication** – Token-based authentication for protected API access.
 - **REST API Architecture** – Structured backend APIs for handling application requests.
 - **Full-Stack Architecture** – Separate frontend and backend applications.
+
 
 ## 🛠️ Tech Stack
 
@@ -55,7 +57,6 @@ RepoPulse/
 ├── .gitignore
 └── README.md
 ```
-
 ## ⚙️ Getting Started
 
 ### 1. Clone the repository
