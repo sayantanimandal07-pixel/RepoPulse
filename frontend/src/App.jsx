@@ -20,6 +20,10 @@ function App() {
   const [repositories, setRepositories] = useState([])
   const [repositoriesLoading, setRepositoriesLoading] = useState(true)
 
+  // Repository sorting and searching
+  const [sortOption, setSortOption] = useState('stars')
+  const [repoSearch, setRepoSearch] = useState('')
+
   const [activity, setActivity] = useState(null)
   const [activityLoading, setActivityLoading] = useState(true)
 
@@ -27,7 +31,34 @@ function App() {
   const [healthLoading, setHealthLoading] = useState(true)
 
   const [recommendations, setRecommendations] = useState([])
-const [recommendationsLoading, setRecommendationsLoading] = useState(true)
+  const [recommendationsLoading, setRecommendationsLoading] = useState(true)
+
+  // Sort repositories
+  const sortedRepositories = [...repositories].sort((a, b) => {
+    if (sortOption === 'stars') {
+      return (Number(b.stars) || 0) - (Number(a.stars) || 0)
+    }
+
+    if (sortOption === 'forks') {
+      return (Number(b.forks) || 0) - (Number(a.forks) || 0)
+    }
+
+    if (sortOption === 'name') {
+      return (a.name || '').localeCompare(b.name || '')
+    }
+
+    return 0
+  })
+
+  // Search repositories by name or programming language
+  const filteredRepositories = sortedRepositories.filter((repo) => {
+    const searchTerm = repoSearch.toLowerCase().trim()
+
+    return (
+      (repo.name || '').toLowerCase().includes(searchTerm) ||
+      (repo.language || '').toLowerCase().includes(searchTerm)
+    )
+  })
 
   // Search and analyze a GitHub username
   const handleSearch = async (event) => {
@@ -45,7 +76,6 @@ const [recommendationsLoading, setRecommendationsLoading] = useState(true)
       setSearchError('')
       setError('')
 
-      // Save/sync the GitHub developer before loading database analytics
       const response = await fetch(
         `${API_URL}/${encodeURIComponent(newUsername)}/save`,
         {
@@ -61,6 +91,7 @@ const [recommendationsLoading, setRecommendationsLoading] = useState(true)
         )
       }
 
+      setRepoSearch('')
       setUsername(newUsername)
     } catch (err) {
       setSearchError(err.message)
@@ -89,7 +120,9 @@ const [recommendationsLoading, setRecommendationsLoading] = useState(true)
           name: developer.name || developer.login || username,
           username: developer.username || developer.login || username,
           avatarUrl: developer.avatarUrl || developer.avatar_url || '',
-          profileUrl: developer.profileUrl || developer.html_url ||
+          profileUrl:
+            developer.profileUrl ||
+            developer.html_url ||
             `https://github.com/${username}`,
           bio: developer.bio || ''
         })
@@ -243,35 +276,34 @@ const [recommendationsLoading, setRecommendationsLoading] = useState(true)
   }, [username])
 
   // Fetch repository improvement recommendations
-useEffect(() => {
+  useEffect(() => {
     const fetchRecommendations = async () => {
-        try {
-            setRecommendationsLoading(true)
-            setRecommendations([])
+      try {
+        setRecommendationsLoading(true)
+        setRecommendations([])
 
-            const response = await fetch(
-                `${API_URL}/${encodeURIComponent(username)}/analytics/recommendations`
-            )
+        const response = await fetch(
+          `${API_URL}/${encodeURIComponent(username)}/analytics/recommendations`
+        )
 
-            const result = await response.json()
+        const result = await response.json()
 
-            if (!response.ok || !result.success) {
-                throw new Error(
-                    result.message || 'Failed to fetch recommendations'
-                )
-            }
-
-            setRecommendations(result.recommendations || [])
-
-        } catch (err) {
-            console.error('Recommendations Error:', err.message)
-        } finally {
-            setRecommendationsLoading(false)
+        if (!response.ok || !result.success) {
+          throw new Error(
+            result.message || 'Failed to fetch recommendations'
+          )
         }
+
+        setRecommendations(result.recommendations || [])
+      } catch (err) {
+        console.error('Recommendations Error:', err.message)
+      } finally {
+        setRecommendationsLoading(false)
+      }
     }
 
     fetchRecommendations()
-}, [username])
+  }, [username])
 
   return (
     <div className="dashboard">
@@ -283,6 +315,7 @@ useEffect(() => {
         <nav>
           <a className="active" href="#">Dashboard</a>
           <a href="#repositories">Repositories</a>
+          <a href="#recommendations">Recommendations</a>
           <a href="#analytics">Analytics</a>
           <a href="#activity">Activity</a>
           <a href="#">Settings</a>
@@ -322,7 +355,9 @@ useEffect(() => {
         {/* GitHub Username Search */}
         <section className="welcome">
           <h2>Analyze a GitHub Developer</h2>
-          <p>Enter a GitHub username to explore their repositories and analytics.</p>
+          <p>
+            Enter a GitHub username to explore their repositories and analytics.
+          </p>
 
           <form
             onSubmit={handleSearch}
@@ -565,29 +600,61 @@ useEffect(() => {
               GitHub repositories for @{username}
             </p>
 
+            {/* Repository Search */}
+            <div className="repository-search">
+              <input
+                type="text"
+                value={repoSearch}
+                onChange={(event) => setRepoSearch(event.target.value)}
+                placeholder="Search by repository name or language..."
+                aria-label="Search repositories"
+              />
+            </div>
+
+            {/* Repository Sorting */}
+            <div className="repository-sort">
+              <label htmlFor="repoSort">Sort by:</label>
+
+              <select
+                id="repoSort"
+                value={sortOption}
+                onChange={(event) => setSortOption(event.target.value)}
+              >
+                <option value="stars">Most Stars</option>
+                <option value="forks">Most Forks</option>
+                <option value="name">Name (A–Z)</option>
+              </select>
+            </div>
+
             {repositoriesLoading ? (
               <p>Loading repositories...</p>
             ) : repositories.length > 0 ? (
-              repositories.map((repo) => (
-                <div className="repo-item" key={repo.name}>
-                  <div>
-                    <h3>{repo.name}</h3>
-                    <p>{repo.language || 'Language not specified'}</p>
-                  </div>
-
-                  <span>
-                    ⭐ {(repo.stars || 0).toLocaleString()}
-                  </span>
-
-                  <a
-                    href={repo.url}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    View ↗
-                  </a>
+              filteredRepositories.length === 0 ? (
+                <div className="no-repositories">
+                  <p>No repositories found matching "{repoSearch}".</p>
                 </div>
-              ))
+              ) : (
+                filteredRepositories.map((repo) => (
+                  <div className="repo-item" key={repo.name}>
+                    <div>
+                      <h3>{repo.name}</h3>
+                      <p>{repo.language || 'Language not specified'}</p>
+                    </div>
+
+                    <span>
+                      ⭐ {(repo.stars || 0).toLocaleString()}
+                    </span>
+
+                    <a
+                      href={repo.url}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      View ↗
+                    </a>
+                  </div>
+                ))
+              )
             ) : (
               <p>No repositories available.</p>
             )}
@@ -595,66 +662,70 @@ useEffect(() => {
 
         </section>
 
+        {/* Repository Improvement Recommendations */}
+        <section className="analytics-card" id="recommendations">
+          <h2>Repository Improvement Recommendations</h2>
 
-{/* Repository Improvement Recommendations */}
-<section className="analytics-card" id="recommendations">
-    <h2>Repository Improvement Recommendations</h2>
-
-    {recommendationsLoading ? (
-        <p>Loading recommendations...</p>
-    ) : recommendations.length === 0 ? (
-        <p>No recommendations available.</p>
-    ) : (
-        <div className="recommendations-list">
-            {recommendations.map((repo, index) => (
+          {recommendationsLoading ? (
+            <p>Loading recommendations...</p>
+          ) : recommendations.length === 0 ? (
+            <p>No recommendations available.</p>
+          ) : (
+            <div className="recommendations-list">
+              {recommendations.map((repo, index) => (
                 <div className="language-item" key={index}>
-                    <h3>{repo.repositoryName}</h3>
+                  <h3>{repo.repositoryName}</h3>
 
-                    <p>
-                        {repo.totalRecommendations} improvement
-                        {repo.totalRecommendations !== 1 ? "s" : ""} suggested
-                    </p>
+                  <p>
+                    {repo.totalRecommendations} improvement
+                    {repo.totalRecommendations !== 1 ? 's' : ''} suggested
+                  </p>
 
-                    {repo.recommendations.map((item, itemIndex) => (
-                        <div
-                            key={itemIndex}
-                            style={{
-                                padding: "12px",
-                                marginTop: "10px",
-                                borderRadius: "8px",
-                                backgroundColor: "#f5f7fb"
-                            }}
+                  {repo.recommendations.map((item, itemIndex) => (
+                    <div
+                      key={itemIndex}
+                      style={{
+                        padding: '12px',
+                        marginTop: '10px',
+                        borderRadius: '8px',
+                        backgroundColor: '#f5f7fb'
+                      }}
+                    >
+                      <div
+                        style={{
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                          gap: '10px',
+                          flexWrap: 'wrap'
+                        }}
+                      >
+                        <strong>{item.category}</strong>
+
+                        <span
+                          style={{
+                            fontSize: '12px',
+                            fontWeight: 'bold',
+                            color:
+                              item.priority === 'High' ? '#dc2626' :
+                              item.priority === 'Medium' ? '#d97706' :
+                              '#16a34a'
+                          }}
                         >
-                            <div style={{
-                                display: "flex",
-                                justifyContent: "space-between",
-                                gap: "10px",
-                                flexWrap: "wrap"
-                            }}>
-                                <strong>{item.category}</strong>
+                          {item.priority} Priority
+                        </span>
+                      </div>
 
-                                <span style={{
-                                    fontSize: "12px",
-                                    fontWeight: "bold",
-                                    color:
-                                        item.priority === "High" ? "#dc2626" :
-                                        item.priority === "Medium" ? "#d97706" :
-                                        "#16a34a"
-                                }}>
-                                    {item.priority} Priority
-                                </span>
-                            </div>
-
-                            <p>{item.issue}</p>
-                            <p><strong>Suggestion:</strong> {item.suggestion}</p>
-                        </div>
-                    ))}
+                      <p>{item.issue}</p>
+                      <p>
+                        <strong>Suggestion:</strong> {item.suggestion}
+                      </p>
+                    </div>
+                  ))}
                 </div>
-            ))}
-        </div>
-    )}
-</section>
-
+              ))}
+            </div>
+          )}
+        </section>
 
         {/* Repository Health Section */}
         <section className="analytics-card">
