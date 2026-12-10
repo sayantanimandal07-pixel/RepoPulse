@@ -1,5 +1,6 @@
 # 🚀 RepoPulse – Developer Intelligence Platform
 
+
 \<p align="center">   \<strong>Understand GitHub activity. Analyze repositories. Discover developer insights.\</strong> \</p>
 
 \<p align="center">   \<a href="[https://repo-pulse-red.vercel.app/](https://repo-pulse-red.vercel.app/)">Live Demo\</a> •   \<a href="[https://github.com/sayantanimandal07-pixel/RepoPulse](https://github.com/sayantanimandal07-pixel/RepoPulse)">Source Code\</a> \</p>
@@ -57,6 +58,7 @@ It goes beyond displaying basic profile information by calculating repository st
 - Total forks.
 - Average stars per repository.
 - Most-starred repository.
+
 
 ### 3. 📁 Repository Explorer
 
@@ -209,6 +211,7 @@ RepoPulse/
 Follow these instructions to run RepoPulse locally.
 
 ### Prerequisites
+
 
 Make sure you have installed:
 
