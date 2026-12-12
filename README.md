@@ -1,11 +1,15 @@
 # 🚀 RepoPulse – Developer Intelligence Platform
 
+**Understand GitHub activity. Analyze repositories. Discover developer insights.**
 
-\<p align="center">   \<strong>Understand GitHub activity. Analyze repositories. Discover developer insights.\</strong> \</p>
+🌐 [Live Demo](https://repo-pulse-red.vercel.app/) | 💻 [GitHub Repository](https://github.com/sayantanimandal07-pixel/RepoPulse)
 
-\<p align="center">   \<a href="[https://repo-pulse-red.vercel.app/](https://repo-pulse-red.vercel.app/)">Live Demo\</a> •   \<a href="[https://github.com/sayantanimandal07-pixel/RepoPulse](https://github.com/sayantanimandal07-pixel/RepoPulse)">Source Code\</a> \</p>
-
-\<p align="center">   ![React]\([https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB](https://img.shields.io/badge/React-20232A?style=for-the-badge\&logo=react\&logoColor=61DAFB))   ![Vite]\([https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge\&logo=vite\&logoColor=white))   ![Node.js]\([https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white](https://img.shields.io/badge/Node.js-339933?style=for-the-badge\&logo=nodedotjs\&logoColor=white))   ![Express]\([https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white](https://img.shields.io/badge/Express.js-000000?style=for-the-badge\&logo=express\&logoColor=white))   ![MongoDB]\([https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge\&logo=mongodb\&logoColor=white))   ![GitHub API]\([https://img.shields.io/badge/GitHub%20API-181717?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/GitHub%20API-181717?style=for-the-badge\&logo=github\&logoColor=white)) \</p>
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
+![GitHub API](https://img.shields.io/badge/GitHub%20API-181717?style=for-the-badge&logo=github&logoColor=white)
 
 ---
 
@@ -13,13 +17,9 @@
 
 **RepoPulse** is a full-stack Developer Intelligence Platform that transforms GitHub profile and repository data into meaningful analytics and actionable insights.
 
-Instead of manually exploring multiple GitHub pages to understand a developer's work, RepoPulse provides a centralized dashboard to analyze developer profiles, repository performance, programming-language distribution, development activity, and repository health.
+Instead of manually exploring multiple GitHub pages, developers can use RepoPulse to understand their repository performance, programming-language distribution, development activity, and repository health through one centralized dashboard.
 
-By integrating the GitHub REST API with a React frontend, Express backend, and MongoDB database, RepoPulse makes developer information easier to explore and understand.
-
-🔗 **Live Application:** [https://repo-pulse-red.vercel.app/](https://repo-pulse-red.vercel.app/)
-
----
+Built using React, Node.js, Express, MongoDB, and the GitHub REST API, RepoPulse makes developer information easier to explore and understand.
 
 ## 🎯 Problem Statement
 
@@ -103,23 +103,23 @@ It goes beyond displaying basic profile information by calculating repository st
 
 ## 🛠️ Technology Stack
 
-| Technology      | Purpose                             |
-| --------------- | ----------------------------------- |
-| React.js        | Frontend user interface             |
-| Vite            | Frontend development and build tool |
-| JavaScript      | Application logic                   |
-| CSS             | Styling and layout                  |
-| Node.js         | Backend runtime                     |
-| Express.js      | REST API development                |
-| MongoDB Atlas   | Cloud database                      |
-| Mongoose        | MongoDB object modelling            |
-| GitHub REST API | Developer and repository data       |
-| Axios           | HTTP requests                       |
-| JWT             | Authentication                      |
-| bcrypt.js       | Password hashing                    |
-| Git & GitHub    | Version control                     |
-| Vercel          | Frontend deployment                 |
-| Render          | Backend deployment                  |
+| Technology | Purpose |
+|---|---|
+| React.js | Frontend user interface |
+| Vite | Frontend development and build tool |
+| JavaScript | Application logic |
+| CSS | Styling and layout |
+| Node.js | Backend runtime |
+| Express.js | REST API development |
+| MongoDB Atlas | Cloud database |
+| Mongoose | MongoDB object modelling |
+| GitHub REST API | Developer and repository data |
+| Axios | HTTP requests |
+| JWT | Authentication |
+| bcrypt.js | Password hashing |
+| Git & GitHub | Version control |
+| Vercel | Frontend deployment |
+| Render | Backend deployment |
 
 ---
 
@@ -128,36 +128,36 @@ It goes beyond displaying basic profile information by calculating repository st
 RepoPulse follows a client-server architecture with a separate frontend and backend.
 
 ```text
-             USER
-               |
-               v
-       React + Vite Frontend
-             (Vercel)
-               |
-               v
-        Express REST API
-             (Render)
-               |
-       +-------+--------+
-       |                |
-       v                v
- GitHub REST API    MongoDB Atlas
-       |                |
-       v                v
- Profile & Repo     Developer Data
- Information        & Persistence
+                    USER
+                      |
+                      v
+             React + Vite Frontend
+                    (Vercel)
+                      |
+                      v
+               Express REST API
+                    (Render)
+                      |
+             +--------+--------+
+             |                 |
+             v                 v
+        GitHub REST API    MongoDB Atlas
+             |                 |
+             v                 v
+       Profile & Repo      Developer Data
+        Information       & Persistence
+             |
+             v
+        Analytics Engine
+             |
+       +-----+------+----------------+
+       |            |                |
+       v            v                v
+   Statistics    Activity      Health &
+                              Recommendations
        |
        v
- Analytics Engine
-       |
-       +--------------------+
-       |         |          |
-       v         v          v
-   Statistics  Activity  Health & 
-                         Recommendations
-       |
-       v
-   Dashboard
+    Dashboard
 ```
 
 ### How It Works
@@ -183,7 +183,6 @@ RepoPulse/
 │   ├── models/
 │   ├── routes/
 │   ├── services/
-│   ├── .env
 │   ├── package.json
 │   └── server.js
 │
@@ -194,7 +193,6 @@ RepoPulse/
 │   │   ├── assets/
 │   │   ├── App.jsx
 │   │   └── App.css
-│   ├── .env
 │   ├── package.json
 │   └── index.html
 │
@@ -202,7 +200,7 @@ RepoPulse/
 └── README.md
 ```
 
-*Note: The structure above describes the main application organization. Some folders may differ depending on the current implementation.*
+*Note: This is a high-level representation of the project structure. Some folders may differ depending on the current implementation.*
 
 ---
 
@@ -215,8 +213,8 @@ Follow these instructions to run RepoPulse locally.
 
 Make sure you have installed:
 
-- Node.js and npm
-- Git
+- [Node.js and npm](https://nodejs.org/)
+- [Git](https://git-scm.com/)
 - MongoDB Atlas account
 - GitHub Personal Access Token
 
@@ -234,7 +232,7 @@ cd RepoPulse
 
 ### 3. Configure the Backend
 
-Navigate to the backend directory:
+Open a terminal and navigate to the backend directory:
 
 ```bash
 cd backend
@@ -266,7 +264,7 @@ http://localhost:5000
 
 ### 5. Configure the Frontend
 
-Open another terminal and navigate to the frontend directory:
+Open a second terminal from the project root and navigate to the frontend directory:
 
 ```bash
 cd RepoPulse/frontend
@@ -303,26 +301,26 @@ The backend provides REST APIs for authentication, developer management, GitHub 
 
 Base URL: `/api/github`
 
-| Method | Endpoint                               | Description                          |
-| ------ | -------------------------------------- | ------------------------------------ |
-| GET    | `/:username`                           | Fetch GitHub developer profile       |
-| GET    | `/:username/repos`                     | Fetch public repositories            |
-| POST   | `/:username/save`                      | Save developer information           |
-| GET    | `/:username/analytics/languages`       | Analyze language distribution        |
-| GET    | `/:username/analytics/repositories`    | Calculate repository statistics      |
-| GET    | `/:username/analytics/activity`        | Analyze repository activity          |
-| GET    | `/:username/analytics/health`          | Generate repository health insights  |
-| GET    | `/:username/analytics/recommendations` | Generate improvement recommendations |
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/:username` | Fetch GitHub developer profile |
+| GET | `/:username/repos` | Fetch public repositories |
+| POST | `/:username/save` | Save developer information |
+| GET | `/:username/analytics/languages` | Analyze language distribution |
+| GET | `/:username/analytics/repositories` | Calculate repository statistics |
+| GET | `/:username/analytics/activity` | Analyze repository activity |
+| GET | `/:username/analytics/health` | Generate repository health insights |
+| GET | `/:username/analytics/recommendations` | Generate improvement recommendations |
 
 ### Authentication
 
 Base URL: `/api/auth`
 
-| Method | Endpoint    | Description                             |
-| ------ | ----------- | --------------------------------------- |
-| POST   | `/register` | Register a new user                     |
-| POST   | `/login`    | Authenticate a user                     |
-| GET    | `/me`       | Retrieve authenticated user information |
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/register` | Register a new user |
+| POST | `/login` | Authenticate a user |
+| GET | `/me` | Retrieve authenticated user information |
 
 ---
 
@@ -330,17 +328,17 @@ Base URL: `/api/auth`
 
 RepoPulse is deployed using separate frontend and backend hosting services.
 
-| Component | Platform      | Status    |
-| --------- | ------------- | --------- |
-| Frontend  | Vercel        | Deployed  |
-| Backend   | Render        | Deployed  |
-| Database  | MongoDB Atlas | Connected |
+| Component | Platform | Status |
+|---|---|---|
+| Frontend | Vercel | Deployed |
+| Backend | Render | Deployed |
+| Database | MongoDB Atlas | Connected |
 
-**Live Links**
+### Live Links
 
-- Frontend: [https://repo-pulse-red.vercel.app/](https://repo-pulse-red.vercel.app/)
-- Backend: [https://repopulse-y5is.onrender.com](https://repopulse-y5is.onrender.com)
-- GitHub Repository: [https://github.com/sayantanimandal07-pixel/RepoPulse](https://github.com/sayantanimandal07-pixel/RepoPulse)
+- **Frontend:** [RepoPulse Live Application](https://repo-pulse-red.vercel.app/)
+- **Backend:** [RepoPulse Backend](https://repopulse-y5is.onrender.com)
+- **GitHub:** [Source Code](https://github.com/sayantanimandal07-pixel/RepoPulse)
 
 ---
 
@@ -387,6 +385,6 @@ If you find RepoPulse interesting, consider giving the repository a star!
 
 Contributions, suggestions, and feedback are welcome.
 
-\<p align="center">
-&#x20; \<strong>RepoPulse – Turning GitHub Data into Developer Insights.\</strong>
-\</p>
+---
+
+**RepoPulse – Turning GitHub Data into Developer Insights.**
