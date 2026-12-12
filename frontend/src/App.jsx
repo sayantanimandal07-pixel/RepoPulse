@@ -1,9 +1,69 @@
-
 import { useState, useEffect } from 'react'
 import './App.css'
+import Login from './components/Login'
+import Register from './components/Register'
+import './auth-styles.css'
+
 
 const API_URL = `${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/github`;
 function App() {
+
+    const [token, setToken] = useState(
+    () => localStorage.getItem('repopulse_token')
+  )
+  const [authMode, setAuthMode] = useState('login')
+  const [authLoading, setAuthLoading] = useState(true)
+  const [currentUser, setCurrentUser] = useState(null)
+
+  const handleLogin = (result) => {
+    localStorage.setItem('repopulse_token', result.token)
+    setToken(result.token)
+    setCurrentUser(result.data)
+  }
+
+  const handleLogout = () => {
+    localStorage.removeItem('repopulse_token')
+    setToken(null)
+    setCurrentUser(null)
+    setAuthMode('login')
+  }
+
+  useEffect(() => {
+    const verifySession = async () => {
+      if (!token) {
+        setAuthLoading(false)
+        return
+      }
+
+      try {
+        const response = await fetch(
+          `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/auth/me`,
+          {
+            headers: {
+              Authorization: `Bearer ${token}`
+            }
+          }
+        )
+
+        const result = await response.json()
+
+        if (!response.ok || !result.success) {
+          throw new Error('Session expired')
+        }
+
+        setCurrentUser(result.data || result.user || result)
+      } catch (error) {
+        localStorage.removeItem('repopulse_token')
+        setToken(null)
+        setCurrentUser(null)
+      } finally {
+        setAuthLoading(false)
+      }
+    }
+
+    verifySession()
+  }, [])
+
   const [username, setUsername] = useState('octocat')
   const [searchUsername, setSearchUsername] = useState('octocat')
   const [searching, setSearching] = useState(false)
@@ -304,8 +364,24 @@ function App() {
     fetchRecommendations()
   }, [username])
 
+    if (authLoading) {
+    return <div className="auth-container">Loading RepoPulse...</div>
+  }
+
+  if (!token) {
+    return authMode === 'login' ? (
+      <Login
+        onLogin={handleLogin}
+        onSwitchToRegister={() => setAuthMode('register')}
+      />
+    ) : (
+      <Register onSwitchToLogin={() => setAuthMode('login')} />
+    )
+  }
+
   return (
     <div className="dashboard">
+
 
       {/* Sidebar */}
       <aside className="sidebar">
@@ -335,14 +411,26 @@ function App() {
             <p>Track your GitHub development journey.</p>
           </div>
 
-          <a
-            className="profile-button"
-            href={profile?.profileUrl || `https://github.com/${username}`}
-            target="_blank"
-            rel="noreferrer"
-          >
-            My Profile
-          </a>
+         
+<div className="account-actions">
+  <span className="account-name">
+    {currentUser?.name || currentUser?.email || 'User'}
+  </span>
+
+  <a
+    className="profile-button"
+    href={profile?.profileUrl || `https://github.com/${username}`}
+    target="_blank"
+    rel="noreferrer"
+  >
+    My Profile
+  </a>
+
+  <button className="logout-button" onClick={handleLogout}>
+    Logout
+  </button>
+</div>
+
         </header>
 
         {/* Welcome Section */}
