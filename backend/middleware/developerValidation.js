@@ -1,5 +1,6 @@
 const { body, validationResult } = require("express-validator");
 
+
 // Validation rules for creating a developer
 const validateDeveloper = [
     body("githubUsername")
@@ -37,6 +38,7 @@ const validateDeveloper = [
         .optional()
         .isInt({ min: 0 })
         .withMessage("Following must be a non-negative number"),
+    
 
     // Check whether validation errors exist
     (req, res, next) => {
