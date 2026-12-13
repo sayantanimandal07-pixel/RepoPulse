@@ -15,6 +15,7 @@ const validateDeveloper = require("../middleware/developerValidation");
 const validateUpdateDeveloper = require("../middleware/updateDeveloperValidation");
 const { protect } = require("../middleware/authMiddleware");
 
+
 // Public routes
 router.get("/", getAllDevelopers);
 router.get("/:username/analytics", getDeveloperAnalytics);
