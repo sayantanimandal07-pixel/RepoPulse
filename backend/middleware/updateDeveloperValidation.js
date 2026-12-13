@@ -24,6 +24,7 @@ const validateUpdateDeveloper = [
         .isURL()
         .withMessage("Profile URL must be a valid URL"),
 
+    
     // Check validation errors
     (req, res, next) => {
         const errors = validationResult(req);
