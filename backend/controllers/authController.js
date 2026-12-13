@@ -118,6 +118,7 @@ const loginUser = async (req, res) => {
     }
 };
 
+
 // Get logged-in user's profile
 const getMe = async (req, res) => {
     res.status(200).json({
