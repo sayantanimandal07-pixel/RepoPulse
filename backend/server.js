@@ -24,7 +24,6 @@ app.use("/api/auth", authRoutes);
 app.get("/", (req, res) => {
     res.send("Welcome to RepoPulse Backend!");
 });
-
 // Start server after database connection
 const startServer = async () => {
     console.log("Server.js MONGO_URI:", Boolean(process.env.MONGO_URI));
