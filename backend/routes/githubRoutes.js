@@ -1,3 +1,4 @@
+
 const express = require("express");
 const router = express.Router();
 
@@ -12,7 +13,8 @@ const {
     getRepositoryRecommendations
 } = require("../controllers/githubController");
 
-
+// Import authentication middleware
+const { protect } = require("../middleware/authMiddleware");
 
 // GET - Fetch GitHub profile
 router.get("/:username", fetchGitHubProfile);
@@ -20,8 +22,8 @@ router.get("/:username", fetchGitHubProfile);
 // GET - Fetch GitHub repositories
 router.get("/:username/repos", fetchGitHubRepositories);
 
-// POST - Save GitHub developer to MongoDB
-router.post("/:username/save", saveGitHubDeveloper);
+// POST - Save GitHub developer (Protected)
+router.post("/:username/save", protect, saveGitHubDeveloper);
 
 // GET - Programming language analytics
 router.get("/:username/analytics/languages", getLanguageAnalytics);

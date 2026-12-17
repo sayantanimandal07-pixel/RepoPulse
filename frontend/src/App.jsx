@@ -135,14 +135,20 @@ function App() {
       setSearchError('')
       setError('')
 
-      const response = await fetch(
-        `${API_URL}/${encodeURIComponent(newUsername)}/save`,
-        {
-          method: 'POST'
-        }
-      )
+      
 
-      const result = await response.json()
+const response = await fetch(
+  `${API_URL}/${encodeURIComponent(newUsername)}/save`,
+  {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${token}`
+    }
+  }
+)
+
+
+      const result = await response.json
 
       if (!response.ok || !result.success) {
         throw new Error(
